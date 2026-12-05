@@ -823,10 +823,7 @@ function renderOverviewText(){
       `in-party/out-party attribution as unreliable (speakers favourable to rivals, hostile to their own party, or in and out nearly equal); `+
       `they are under repair and their mentions still count in the totals: `+
       noteList(Object.entries(m.gateSuppressed.reduce((a,[c,y])=>((a[c]=a[c]||[]).push(y),a),{})).map(([c,ys])=>`${c} ${ys.join(", ")}`).join("; "))+
-      `</div></div>` : "")
-    + (m.handMasked && m.handMasked.length ? `<div class="stat stat-note" style="grid-column:1/-1"><div class="l" style="text-transform:none;letter-spacing:0;line-height:1.5">`+
-      `<b>${m.handMasked.length} more country-year${m.handMasked.length>1?"s":""} shown without scores</b> by the author's decision: `+
-      m.handMasked.map(([c,y,why])=>`${(CCMETA[c]||{}).name||c} ${y} (${why})`).join("; ")+`.</div></div>` : "");
+      `</div></div>` : "");
   const _sp=document.getElementById("ov-speeches"), _co=document.getElementById("ov-corpora");
   if(_sp) _sp.textContent=(m.totalSpeeches/1e6).toFixed(0)+" million"; if(_co) _co.textContent=String(m.nCorpora);
   document.getElementById("ov-cap").textContent =
